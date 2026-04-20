@@ -1,0 +1,1032 @@
+8
+i.Create the Repository with the Name Github_Bankservice in Github
+
+public class BankService {
+
+    // Nested class (can be public or private, doesn't matter for functionality)
+    static class BankAccount {
+        private double balance;
+
+        public BankAccount(double initialBalance) {
+            if (initialBalance < 0) {
+                throw new IllegalArgumentException("Initial balance cannot be negative");
+            }
+            this.balance = initialBalance;
+        }
+
+        public void deposit(double amount) {
+            if (amount <= 0) {
+                throw new IllegalArgumentException("Deposit must be positive");
+            }
+            balance += amount;
+        }
+
+        public void withdraw(double amount) {
+            if (amount <= 0 || amount > balance) {
+                throw new IllegalArgumentException("Invalid withdrawal");
+            }
+            balance -= amount;
+        }
+
+        public double getBalance() {
+            return balance;
+        }
+    }
+
+    // The main entry point
+    public static void main(String[] args) {
+        // Create an instance of the BankAccount class
+        BankAccount acc = new BankAccount(5000);
+        
+        System.out.println("Initial Balance: " + acc.getBalance());
+
+        // Perform operations
+        acc.deposit(700);
+        System.out.println("Balance after deposit of 500: " + acc.getBalance());
+
+        acc.withdraw(100);
+        System.out.println("Balance after withdrawal of 300: " + acc.getBalance());
+
+        // Print final result
+        System.out.println("Final Balance: " + acc.getBalance());
+    }
+}
+Save  BankService.java
+goto jenkins ->item->Click New Item GitHub_BankApplication->Freestyle Project
+Click OK
+
+Select  Git
+Repository URL:
+Add Credentials
+
+Click Add → Jenkins
+Enter:
+Username (GitHub)
+Password / Token
+Click Add
+Branch  main
+Select Github hook trigger for GITScm polling and Poll SCM
+* * * * *
+Click Add build step
+Execute Windows Batch Command
+
+javac BankService.java
+java BankService
+save
+build
+
+2.
+cd ~/Desktop
+mkdir Git_Lab_Experiment2
+cd Git_Lab_Experiment2
+git init
+echo "Hello from MASTER" > file1.txt
+git add file1.txt
+git commit -m "Initial commit"
+git branch feature-branch
+git checkout feature-branch
+echo "Hello from FEATURE branch" > file1.txt
+git add file1.txt
+git commit -m "Feature change"
+git checkout master
+echo "Hello from MASTER branch" > file1.txt
+git add file1.txt
+git commit -m "Master change"
+git merge feature-branch
+git mergetool
+enter
+enter
+Hello from MASTER branch
+Hello from FEATURE branch
+save
+press i
+save
+Esc
+:wq
+git add file1.txt
+git commit -m "Resolved conflict using mergetool"
+git log --oneline
+git branch -d feature-branch
+
+
+9.
+cd C:\Users\Dell
+mkdir pipeline-exp9
+cd pipeline-exp9
+notepad Calculator.java
+
+public class Calculator {
+    public int add(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        Calculator c = new Calculator();
+        System.out.println("Sum = " + c.add(10, 20));
+    }
+}
+save
+notepad CalculatorTest.java
+
+import org.junit.Test;
+import static org.junit.Assert.assertEquals;
+
+public class CalculatorTest {
+    @Test
+    public void testAdd() {
+        Calculator c = new Calculator();
+        assertEquals(30, c.add(10, 20));
+    }
+}
+
+notepad pom.xml
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>pipeline-exp9</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <sourceDirectory>.</sourceDirectory>
+        <testSourceDirectory>.</testSourceDirectory>
+        <plugins>
+            <plugin>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
+notepad Jenkinsfile
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                bat 'javac Calculator.java'
+            }
+        }
+
+        stage('Run') {
+            steps {
+                bat 'java Calculator'
+            }
+        }
+    }
+}
+
+Create GitHub repository->pipeline-exp9
+
+git init
+git add .
+git commit -m "Experiment 9 Jenkins Declarative Pipeline"
+git branch -M main
+git remote add origin https://github.com/your-username/pipeline-exp9.git
+git push -u origin main   
+
+it show error use this commends
+cd C:\Users\Dell\pipeline-exp9
+git status
+git pull origin main --allow-unrelated-histories
+git push -u origin main
+
+open jenkins -> item ->pipeline exp->select pipeline -> ok
+Scroll to Pipeline section
+select Pipeline script from SCM
+Git
+Repository URL:
+main
+save 
+build
+
+10.
+do experimen 9 again do small changes
+in Calculator.java  this file change return a + ;
+ 
+goto cmd 
+git add .
+git commit -m "Introduce error"
+git push
+
+after go jenkins do all exp-9 steps build it shows error 
+after came back to calculator.java correct the code   return a+b;
+goto cmd
+git add .
+git commit -m "Fix error"
+git push
+then goto jenkins build then click  pipeline  overview show to sir
+
+11.
+mkdir exp11-new
+cd exp11-new
+mvn archetype:generate
+enter
+9
+groupId:com.devops.lab
+artifactId:exp11
+enter
+com.devops.lab
+y
+then go to github copy exp11 github link
+goto jenkins->item->exp11->pipeline->ok
+pipeline->pipeline script from svm->git ->paste git url->main->save ->build
+13.
+cd Desktop
+mvn archetype:generate
+GroupId: com.devops.lab
+ArtifactId: lab13-junit
+Version: 1.0-SNAPSHOT
+Package: com.devops.lab
+cd lab13-junit
+Replace pom.xml
+notepad pom.xml
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.devops.lab</groupId>
+    <artifactId>lab13-junit</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.0</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.1.2</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
+mkdir src\main\java\com\devops\lab
+notepad src\main\java\com\devops\lab\Calculator.java
+package com.devops.lab;
+
+public class Calculator {
+    public int add(int a, int b) {
+        return a + b;
+    }
+}
+mkdir src\test\java\com\devops\lab
+notepad src\test\java\com\devops\lab\CalculatorTest.java
+package com.devops.lab;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class CalculatorTest {
+
+    Calculator calculator = new Calculator();
+
+    @Test
+    void testAdd() {
+        assertEquals(10, calculator.add(5, 5));
+    }
+}
+del src\main\java\com\devops\lab\App.java
+del src\test\java\com\devops\lab\AppTest.java
+mvn clean test     
+dir target\surefire-reports
+Create GitHub repository ->lab13
+
+git init
+git branch -M main
+git add .
+git commit -m "JUnit integration project"
+git remote add origin https://github.com/lavanya986/lab13-junit.git
+git push -u origin main
+notepad Jenkinsfile
+
+pipeline {
+    agent any
+
+    tools {
+        jdk 'JDK17'
+        maven 'Maven3'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/lavanya986/lab13-junit.git'
+            }
+        }
+
+        stage('Build and Test') {
+            steps {
+                bat 'mvn clean test'
+            }
+        }
+    }
+
+    post {
+        always {
+            junit 'target/surefire-reports/*.xml'
+        }
+    }
+}
+
+git add .
+git commit -m "Added Jenkinsfile"
+git push
+
+goto jenkins
+C:\Program Files\Java\jdk-17
+
+C:\Program Files\apache-maven-3.9.6
+
+goto tools check
+jdk 'JDK17'
+maven 'Maven3'
+Click New Item
+Enter name: Lab-13-JUnit-Integration
+Select Pipeline
+Click OK
+
+Definition: Pipeline script from SCM
+SCM: Git
+Repository URL: your GitHub repository URL
+Branch Specifier: */main
+Script Path: Jenkinsfile
+
+Click Save
+
+
+Build Now
+
+Test
+
+14.
+cd %USERPROFILE%\Desktop
+mkdir lab14-jacoco
+cd lab14-jacoco
+mvn archetype:generate -DgroupId=com.devops.lab -DartifactId=lab14-jacoco -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
+cd lab14-jacoco
+
+del src\main\java\com\devops\lab\App.java
+del src\test\java\com\devops\lab\AppTest.java
+
+notepad src\main\java\com\devops\lab\Calculator.java
+
+package com.devops.lab;
+
+public class Calculator {
+
+    public int add(int a, int b) {
+        return a + b;
+    }
+
+    public int subtract(int a, int b) {
+        return a - b;
+    }
+
+    public int multiply(int a, int b) {
+        return a * b;
+    }
+
+    public int divide(int a, int b) {
+        if (b == 0) {
+            throw new ArithmeticException("Division by zero is not allowed.");
+        }
+        return a / b;
+    }
+}
+
+notepad src\test\java\com\devops\lab\CalculatorTest.java
+
+package com.devops.lab;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+public class CalculatorTest {
+
+    Calculator cal = new Calculator();
+
+    @Test
+    public void testAdd() {
+        assertEquals(5, cal.add(2, 3));
+    }
+
+    @Test
+    public void testSubtract() {
+        assertEquals(3, cal.subtract(5, 2));
+    }
+
+    @Test
+    public void testMultiply() {
+        assertEquals(20, cal.multiply(4, 5));
+    }
+
+    @Test
+    public void testDivide() {
+        assertEquals(5, cal.divide(10, 2));
+    }
+
+    @Test
+    public void testDivisionByZero() {
+        assertThrows(ArithmeticException.class, () -> cal.divide(10, 0));
+    }
+}
+
+
+notepad pom.xml
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.devops.lab</groupId>
+    <artifactId>lab14-jacoco</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.0</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <!-- Run JUnit Tests -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.1.2</version>
+            </plugin>
+
+            <!-- JaCoCo Plugin -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.11</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
+
+
+mvn clean verify
+
+start target\site\jacoco\index.html
+
+
+12.
+cd %USERPROFILE%\Desktop
+mkdir lab12-maven
+cd lab12-maven
+mvn archetype:generate -DgroupId=com.devops.lab -DartifactId=lab12-maven -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
+cd lab12-maven
+
+del src\main\java\com\devops\lab\App.java
+del src\test\java\com\devops\lab\AppTest.java
+
+notepad pom.xml
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.devops.lab</groupId>
+    <artifactId>lab12-maven</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.0</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.1.2</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
+notepad src\main\java\com\devops\lab\Calculator.java
+
+package com.devops.lab;
+
+public class Calculator {
+    public int multiply(int a, int b) {
+        return a * b;
+    }
+}
+
+notepad src\test\java\com\devops\lab\CalculatorTest.java
+
+package com.devops.lab;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class CalculatorTest {
+    Calculator calculator = new Calculator();
+
+    @Test
+    void testMultiply() {
+        assertEquals(20, calculator.multiply(4, 5));
+    }
+}
+mvn clean test
+dir target\surefire-reports
+
+git init
+git branch -M main
+git add .
+git commit -m "Maven project with JUnit"
+git remote add origin https://github.com/YOUR-USERNAME/lab12-maven.git
+git push -u origin main
+
+goto jenkin check JDK name: JDK17
+Maven name: Maven3
+
+notepad Jenkinsfile
+
+pipeline {
+    agent any
+
+    tools {
+        jdk 'JDK17'
+        maven 'Maven3'
+    }
+
+    stages {
+        stage('Build and Test') {
+            steps {
+                bat 'mvn clean test'
+            }
+        }
+    }
+
+    post {
+        always {
+            junit 'target/surefire-reports/*.xml'
+        }
+    }
+}
+
+git add .
+git commit -m "Added Jenkinsfile for Maven"
+git push
+
+Click New Item
+Name: Lab-12-Maven
+Select Pipeline
+Click OK
+
+Pipeline script from SCM
+SCM: Git
+Repository URL: your GitHub repo
+Branch: */main
+Script Path: Jenkinsfile
+
+Click Build Now
+
+b.gradle
+
+cd %USERPROFILE%\Desktop
+mkdir lab12-gradle
+cd lab12-gradle
+gradle init
+
+notepad build.gradle
+
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+notepad src\main\java\com\devops\lab\Calculator.java
+
+
+package com.devops.lab;
+
+public class Calculator {
+    public int subtract(int a, int b) {
+        return a - b;
+    }
+}
+
+notepad src\test\java\com\devops\lab\CalculatorTest.java
+
+package com.devops.lab;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class CalculatorTest {
+    Calculator calculator = new Calculator();
+
+    @Test
+    void testSubtract() {
+        assertEquals(5, calculator.subtract(10, 5));
+    }
+}
+
+gradlew.bat test
+
+dir build\test-results\test
+
+git init
+git branch -M main
+git add .
+git commit -m "Gradle project with JUnit"
+git remote add origin https://github.com/YOUR-USERNAME/lab12-gradle.git
+git push -u origin main
+
+notepad Jenkinsfile
+
+pipeline {
+    agent any
+
+    tools {
+        jdk 'JDK17'
+    }
+
+    stages {
+        stage('Build and Test') {
+            steps {
+                bat 'gradlew.bat clean test'
+            }
+        }
+    }
+
+    post {
+        always {
+            junit 'build/test-results/test/*.xml'
+        }
+    }
+}
+
+git add .
+git commit -m "Added Jenkinsfile for Maven"
+git push
+
+New Item
+Name: Lab-12-Gradle
+Select Pipeline
+Pipeline script from SCM
+Git repo URL
+Branch: */main
+Script Path: Jenkinsfile
+
+Save.
+
+
+20.
+cd %USERPROFILE%\Desktop
+mkdir exp20-java
+cd exp20-java
+
+mkdir src
+mkdir src\main
+mkdir src\main\java
+mkdir src\main\java\com
+mkdir src\main\java\com\example
+mkdir src\main\webapp
+mkdir src\main\webapp\WEB-INF
+
+notepad src\main\java\com\example\HelloServlet.java
+
+package com.example;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+public class HelloServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+        out.println("<h2>Deployment Successful!</h2>");
+        out.println("<h3>GitHub → Jenkins → Docker → Tomcat</h3>");
+    }
+}
+
+notepad src\main\webapp\index.jsp
+
+<html>
+<head><title>CI/CD Demo</title></head>
+<body>
+    <h1>Welcome to Experiment 20</h1>
+    <a href="hello">Click here to open servlet</a>
+</body>
+</html>
+
+notepad src\main\webapp\WEB-INF\web.xml
+
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <servlet>
+        <servlet-name>HelloServlet</servlet-name>
+        <servlet-class>com.example.HelloServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>HelloServlet</servlet-name>
+        <url-pattern>/hello</url-pattern>
+    </servlet-mapping>
+
+</web-app>
+
+notepad pom.xml
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>jenkins-tomcat-maven-tested</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>demoapp</finalName>
+        <plugins>
+            <plugin>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
+mvn clean package
+target\demoapp.war
+notepad Dockerfile
+
+FROM tomcat:10.1-jdk17
+COPY target/demoapp.war /usr/local/tomcat/webapps/demoapp.war
+EXPOSE 8080
+
+notepad Jenkinsfile
+
+pipeline {
+    agent any
+
+    tools {
+        jdk 'JDK17'
+        maven 'Maven3'
+    }
+
+    stages {
+        stage('Build') {
+            steps {
+                bat 'mvn clean package'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                bat 'docker build -t exp20-java-app .'
+            }
+        }
+
+        stage('Run Container') {
+            steps {
+                bat 'docker rm -f exp20-java-container || exit 0'
+                bat 'docker run -d -p 8085:8080 --name exp20-java-container exp20-java-app'
+            }
+        }
+    }
+}
+
+create git repo
+
+git init
+git branch -M main
+git add .
+git commit -m "Experiment 20 Java CI/CD"
+git remote add origin YOUR_GITHUB_REPO_URL
+git push -u origin main
+
+New Item
+Enter name: Experiment20-Java
+Select Pipeline
+Click OK
+
+Then:
+
+Pipeline script from SCM
+SCM: Git
+Repository URL: your repo link
+Branch: */main
+Script Path: Jenkinsfile
+
+build
+http://localhost:8085/demoapp/
+http://localhost:8085/demoapp/hello
+
+
+python
+cd %USERPROFILE%\Desktop
+mkdir exp20-python
+cd exp20-python
+
+notepad app.py
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Deployment Successful! GitHub -> Jenkins -> Docker -> Python"
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
+
+notepad test_app.py
+
+from app import app
+
+def test_home():
+    client = app.test_client()
+    response = client.get("/")
+    assert response.status_code == 200
+
+notepad requirements.txt
+flask
+pytest
+
+goto cmd
+pip install -r requirements.txt
+pytest
+python app.py
+
+http://localhost:5000
+notepad Dockerfile
+
+FROM python:3.11-slim
+WORKDIR /app
+COPY . /app
+RUN pip install -r requirements.txt
+EXPOSE 5000
+CMD ["python", "app.py"]
+
+notepad Jenkinsfile
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Test') {
+            steps {
+                bat 'pip install -r requirements.txt'
+                bat 'pytest'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                bat 'docker build -t exp20-python-app .'
+            }
+        }
+
+        stage('Run Container') {
+            steps {
+                bat 'docker rm -f exp20-python-container || exit 0'
+                bat 'docker run -d -p 5001:5000 --name exp20-python-container exp20-python-app'
+            }
+        }
+    }
+}
+create repo
+git init
+git branch -M main
+git add .
+git commit -m "Experiment 20 Python CI/CD"
+git remote add origin YOUR_GITHUB_REPO_URL
+git push -u origin main
+
+goto genkins
+
+builds
+
+check output
+http://localhost:5001
+
+
+
+
+
+
+
+
